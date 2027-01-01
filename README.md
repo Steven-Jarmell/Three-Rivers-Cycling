@@ -25,3 +25,17 @@ cargo test --workspace --locked
 ```
 
 GitHub Actions runs the same checks on pull requests and pushes to `main`.
+
+## Wheel counter
+
+With one magnet on the wheel, each pass counts as one revolution. The [wheel counter](sensor/src/wheel.rs) uses timestamps from the same clock to measure the time between passes.
+
+| Pulse time | Turns counted | Latest revolution time |
+| --- | --- | --- |
+| 100 ms | 1 | Unknown |
+| 600 ms | 2 | 500 ms |
+| 900 ms | 3 | 300 ms |
+
+The counter ignores duplicate and out-of-order timestamps. It accepts any later timestamp, so filtering rapid pulses from switch bounce is still a separate step.
+
+Run `cargo test -p trc-sensor wheel` to check the counter with simulated timestamps.
