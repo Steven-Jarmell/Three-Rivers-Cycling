@@ -12,3 +12,16 @@ We're bringing the working prototype into this repository in small steps, starti
 ## How it works
 
 See [How a ride works](docs/architecture.md) for the hardware setup, how the Pi calculates speed and cadence, and how a ride reaches Strava.
+
+## Development
+
+The [sensor crate](sensor) is a Rust library. You can build and test it on a laptop without connecting a Raspberry Pi.
+
+Install [rustup](https://rustup.rs/), then run these commands from the repository root. Rustup reads `rust-toolchain.toml` and installs Rust 1.88.0 and rustfmt on first use.
+
+```sh
+cargo fmt --all -- --check
+cargo test --workspace --locked
+```
+
+GitHub Actions runs the same checks on pull requests and pushes to `main`.
